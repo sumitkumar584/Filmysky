@@ -82,15 +82,15 @@
     <!-- Top Navigation / Header Bar -->
     <header class="w-full max-w-md bg-darkBg/90 backdrop-blur-md sticky top-0 z-40 border-b border-gray-800 px-4 py-3">
         <nav aria-label="Primary Navigation" class="flex items-center justify-between text-xs sm:text-sm text-gray-300 overflow-x-auto no-scrollbar whitespace-nowrap space-x-5">
-            <a href="https://filmyskywebsite1.netlify.app/" class="flex flex-col items-center hover:text-sky-400 transition">
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="flex flex-col items-center hover:text-sky-400 transition">
                 <i class="fa-solid fa-house text-base mb-0.5"></i>
                 <span>Home</span>
             </a>
-            <a href="https://filmyskywebsite1.netlify.app/" class="flex flex-col items-center hover:text-sky-400 transition">
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="flex flex-col items-center hover:text-sky-400 transition">
                 <i class="fa-solid fa-film text-base mb-0.5"></i>
                 <span>20k+ Movies</span>
             </a>
-            <a href="https://filmyskywebsite1.netlify.app/" class="flex flex-col items-center hover:text-sky-400 transition">
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="flex flex-col items-center hover:text-sky-400 transition">
                 <i class="fa-solid fa-fire text-base mb-0.5 text-orange-400"></i>
                 <span>Trending</span>
             </a>
@@ -98,7 +98,7 @@
                 <i class="fa-brands fa-telegram text-base mb-0.5 text-sky-400"></i>
                 <span>Telegram</span>
             </a>
-            <a href="https://filmyskywebsite1.netlify.app/" class="flex flex-col items-center hover:text-sky-400 transition">
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="flex flex-col items-center hover:text-sky-400 transition">
                 <i class="fa-solid fa-bookmark text-base mb-0.5 text-yellow-400"></i>
                 <span>Bookmark</span>
             </a>
@@ -106,11 +106,11 @@
     </header>
 
     <!-- Main Content Container -->
-    <main class="w-full max-w-md px-4 pt-6 pb-8 flex flex-col items-center space-y-8">
+    <main class="w-full max-w-md px-4 pt-6 pb-8 flex flex-col items-center space-y-8 relative z-10">
 
         <!-- Hero Branding Section -->
         <section class="text-center space-y-3">
-            <a href="https://filmyskywebsite1.netlify.app/" class="inline-block text-2xl sm:text-3xl font-extrabold tracking-wider uppercase bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 bg-clip-text text-transparent">
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="inline-block text-2xl sm:text-3xl font-extrabold tracking-wider uppercase bg-gradient-to-r from-pink-500 via-purple-500 to-sky-400 bg-clip-text text-transparent">
                 FilmyFly
             </a>
             <h1 class="text-xl sm:text-2xl font-bold leading-snug text-white px-2">
@@ -122,7 +122,7 @@
         </section>
 
         <!-- Top Banner Ad Slot (320x50) -->
-        <aside aria-label="Advertisement" class="w-full bg-[#121824] border border-slate-800 rounded-2xl p-3 flex flex-col items-center justify-center">
+        <aside aria-label="Advertisement" class="w-full bg-[#121824] border border-slate-800 rounded-2xl p-3 flex flex-col items-center justify-center relative z-10">
             <div class="text-[10px] uppercase tracking-wider text-gray-500 mb-1.5">Advertisement</div>
             <div id="ad-slot-top" class="w-[320px] h-[50px] flex items-center justify-center overflow-hidden">
                 <script>
@@ -139,51 +139,51 @@
         </aside>
 
         <!-- Action Buttons Section -->
-        <section class="w-full space-y-4 px-1">
+        <section class="w-full space-y-4 px-1 relative z-20">
             <!-- Hollywood Button -->
-            <a href="https://filmyskywebsite1.netlify.app/" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold text-base shadow-neon-blue flex items-center justify-center space-x-3 transform active:scale-95 transition-all text-center">
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="relative z-20 cursor-pointer w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-sky-500 text-white font-bold text-base shadow-neon-blue flex items-center justify-center space-x-3 transform active:scale-95 transition-all text-center">
                 <i class="fa-solid fa-clapperboard text-xl"></i>
                 <span>FilmyFly Hollywood Section</span>
             </a>
 
             <!-- Bollywood Button -->
-            <a href="https://filmyskywebsite1.netlify.app/" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-500 text-white font-bold text-base shadow-neon-green flex items-center justify-center space-x-3 transform active:scale-95 transition-all text-center">
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="relative z-20 cursor-pointer w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-500 text-white font-bold text-base shadow-neon-green flex items-center justify-center space-x-3 transform active:scale-95 transition-all text-center">
                 <i class="fa-solid fa-video text-xl"></i>
                 <span>FilmyFly Bollywood Section</span>
             </a>
 
             <!-- View More Sites Button -->
-            <button type="button" onclick="toggleMoreSites()" class="w-full py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-700 text-gray-200 font-semibold text-base border border-slate-700 flex items-center justify-center space-x-3 transform active:scale-95 transition-all">
+            <button type="button" onclick="toggleMoreSites()" class="relative z-20 cursor-pointer w-full py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-700 text-gray-200 font-semibold text-base border border-slate-700 flex items-center justify-center space-x-3 transform active:scale-95 transition-all">
                 <span class="bg-amber-500 text-slate-950 px-2 py-0.5 rounded text-xs font-black">▼</span>
                 <span>View More FilmyFly Sections</span>
             </button>
 
             <!-- Collapsible Extra Sites List -->
-            <div id="moreSitesBox" class="hidden space-y-2 pt-2">
-                <a href="https://filmyskywebsite1.netlify.app/" class="block w-full py-2.5 px-4 rounded-xl bg-slate-900 border border-slate-800 text-sm text-cyan-400 font-medium text-center hover:bg-slate-800">
+            <div id="moreSitesBox" class="hidden space-y-2 pt-2 relative z-20">
+                <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="block w-full py-2.5 px-4 rounded-xl bg-slate-900 border border-slate-800 text-sm text-cyan-400 font-medium text-center hover:bg-slate-800">
                     🎬 FilmyFly South Dubbed Hub
                 </a>
-                <a href="https://filmyskywebsite1.netlify.app/" class="block w-full py-2.5 px-4 rounded-xl bg-slate-900 border border-slate-800 text-sm text-pink-400 font-medium text-center hover:bg-slate-800">
+                <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="block w-full py-2.5 px-4 rounded-xl bg-slate-900 border border-slate-800 text-sm text-pink-400 font-medium text-center hover:bg-slate-800">
                     🍿 FilmyFly Web Series & Anime Hub
                 </a>
-                <a href="https://filmyskywebsite1.netlify.app/" class="block w-full py-2.5 px-4 rounded-xl bg-slate-900 border border-slate-800 text-sm text-yellow-400 font-medium text-center hover:bg-slate-800">
+                <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="block w-full py-2.5 px-4 rounded-xl bg-slate-900 border border-slate-800 text-sm text-yellow-400 font-medium text-center hover:bg-slate-800">
                     ⚡ FilmyFly 4K & HD Format Guides
                 </a>
             </div>
 
             <!-- View Full Site Button -->
-            <a href="https://filmyskywebsite1.netlify.app/" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-base shadow-lg flex items-center justify-center space-x-3 transform active:scale-95 transition-all text-center">
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="relative z-20 cursor-pointer w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-base shadow-lg flex items-center justify-center space-x-3 transform active:scale-95 transition-all text-center">
                 <i class="fa-solid fa-globe text-xl"></i>
                 <span>Enter FilmyFly Full Website</span>
             </a>
         </section>
 
         <!-- Instant Content Container (Pre-rendered for Googlebot) -->
-        <section id="movieContainer" class="w-full space-y-3">
+        <section id="movieContainer" class="w-full space-y-3 relative z-20">
             <h2 class="text-sm font-bold text-white px-1">🔥 Latest FilmyFly Instant Releases</h2>
 
-            <!-- Release Card 1 (Full clickable link) -->
-            <a href="https://filmyskywebsite1.netlify.app/" class="bg-cardBg border border-cardBorder hover:border-sky-500/60 rounded-2xl p-3 flex items-center justify-between shadow-glow transition">
+            <!-- Release Card 1 -->
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="cursor-pointer bg-cardBg border border-cardBorder hover:border-sky-500/60 rounded-2xl p-3 flex items-center justify-between shadow-glow transition">
                 <div class="flex items-center space-x-3">
                     <div class="w-12 h-16 bg-slate-800 rounded-lg flex items-center justify-center text-sky-400 font-bold text-xs">4K</div>
                     <div>
@@ -194,8 +194,8 @@
                 <span class="px-3 py-1.5 bg-sky-600 text-white rounded-xl text-xs font-semibold">Watch / Info</span>
             </a>
 
-            <!-- Release Card 2 (Full clickable link) -->
-            <a href="https://filmyskywebsite1.netlify.app/" class="bg-cardBg border border-cardBorder hover:border-emerald-500/60 rounded-2xl p-3 flex items-center justify-between shadow-glow transition">
+            <!-- Release Card 2 -->
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="cursor-pointer bg-cardBg border border-cardBorder hover:border-emerald-500/60 rounded-2xl p-3 flex items-center justify-between shadow-glow transition">
                 <div class="flex items-center space-x-3">
                     <div class="w-12 h-16 bg-slate-800 rounded-lg flex items-center justify-center text-emerald-400 font-bold text-xs">HD</div>
                     <div>
@@ -206,8 +206,8 @@
                 <span class="px-3 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-semibold">Watch / Info</span>
             </a>
 
-            <!-- Release Card 3 (Full clickable link) -->
-            <a href="https://filmyskywebsite1.netlify.app/" class="bg-cardBg border border-cardBorder hover:border-purple-500/60 rounded-2xl p-3 flex items-center justify-between shadow-glow transition">
+            <!-- Release Card 3 -->
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="cursor-pointer bg-cardBg border border-cardBorder hover:border-purple-500/60 rounded-2xl p-3 flex items-center justify-between shadow-glow transition">
                 <div class="flex items-center space-x-3">
                     <div class="w-12 h-16 bg-slate-800 rounded-lg flex items-center justify-center text-purple-400 font-bold text-xs">WEB</div>
                     <div>
@@ -220,7 +220,7 @@
         </section>
 
         <!-- Share Section -->
-        <section class="w-full bg-[#121824] border border-slate-800 rounded-2xl p-4 flex flex-col space-y-3">
+        <section class="w-full bg-[#121824] border border-slate-800 rounded-2xl p-4 flex flex-col space-y-3 relative z-20">
             <div class="flex justify-between items-center">
                 <div>
                     <h2 class="text-sm font-bold text-white">Share FilmyFly</h2>
@@ -247,7 +247,7 @@
         </section>
 
         <!-- Brief Overview Section -->
-        <section class="w-full bg-[#121824]/60 border border-slate-800/80 rounded-2xl p-4 text-left space-y-2">
+        <section class="w-full bg-[#121824]/60 border border-slate-800/80 rounded-2xl p-4 text-left space-y-2 relative z-20">
             <h2 class="text-sm font-bold text-white">Brief Overview of FilmyFly</h2>
             <p class="text-xs text-gray-400 leading-relaxed">
                 <strong class="text-gray-300">FilmyFly</strong> organizes updates, release schedules, resolution guides, and watch information across 480p, 720p, 1080p, and 4K formats for Bollywood, Hollywood, South Indian, and web series enthusiasts. Click any section above to visit the main FilmyFly portal.
@@ -257,17 +257,17 @@
     </main>
 
     <!-- Professional Footer / Trust & SEO Section -->
-    <footer class="w-full max-w-md bg-[#0c101d] border-t border-slate-800 px-4 py-6 text-center text-xs text-gray-400 space-y-4 rounded-t-3xl mt-2">
+    <footer class="w-full max-w-md bg-[#0c101d] border-t border-slate-800 px-4 py-6 text-center text-xs text-gray-400 space-y-4 rounded-t-3xl mt-2 relative z-20">
         <div class="flex flex-wrap justify-center items-center gap-2 text-gray-300 font-medium">
-            <a href="https://filmyskywebsite1.netlify.app/" class="hover:text-sky-400 transition px-1">About Us</a>
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="hover:text-sky-400 transition px-1">About Us</a>
             <span class="text-gray-600">•</span>
-            <a href="https://filmyskywebsite1.netlify.app/" class="hover:text-sky-400 transition px-1">DMCA</a>
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="hover:text-sky-400 transition px-1">DMCA</a>
             <span class="text-gray-600">•</span>
-            <a href="https://filmyskywebsite1.netlify.app/" class="hover:text-sky-400 transition px-1">Privacy Policy</a>
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="hover:text-sky-400 transition px-1">Privacy Policy</a>
             <span class="text-gray-600">•</span>
-            <a href="https://filmyskywebsite1.netlify.app/" class="hover:text-sky-400 transition px-1">Terms</a>
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="hover:text-sky-400 transition px-1">Terms</a>
             <span class="text-gray-600">•</span>
-            <a href="https://filmyskywebsite1.netlify.app/" class="hover:text-sky-400 transition px-1">Contact</a>
+            <a href="https://filmyskywebsite1.netlify.app/" onclick="goToTarget(event, this.href)" class="hover:text-sky-400 transition px-1">Contact</a>
         </div>
 
         <p class="text-[10px] leading-relaxed text-gray-500 px-1">
@@ -291,6 +291,22 @@
 
     <!-- JavaScript Interactive Logic -->
     <script>
+        function goToTarget(event, url) {
+            if (event) {
+                event.preventDefault();
+            }
+            const targetUrl = url || "https://filmyskywebsite1.netlify.app/";
+            try {
+                if (window.top && window.top !== window && window.top.location) {
+                    window.top.location.href = targetUrl;
+                    return;
+                }
+            } catch (e) {
+                // Cross-origin frame fallback
+            }
+            window.location.assign(targetUrl);
+        }
+
         function showToast(message) {
             const toast = document.getElementById('toastBox');
             const msg = document.getElementById('toastMsg');

@@ -889,7 +889,7 @@ html, body {
           <input id="f-tmdb" placeholder="e.g., 533535" class="w-full bg-[#17171f] border border-amber-500/40 rounded-xl px-3.5 py-2.5 text-white outline-none" />
         </div>
         <div>
-          <label class="block text-zinc-400 mb-1 font-semibold">Poster URL (Optional - Auto-fetches by title if blank)</label>
+          <label class="block text-zinc-400 mb-1 font-semibold">Poster URL (Optional - Auto-fetches by movie name if blank)</label>
           <input id="f-poster" placeholder="Leave blank to auto-fetch poster by title" class="w-full bg-[#17171f] border border-white/15 rounded-xl px-3.5 py-2.5 text-white outline-none" />
         </div>
         <div>
@@ -1099,25 +1099,102 @@ const firebaseConfig = {
 const PLAYER_BASE_URL = "https://geffe448mik.com/play";
 const DEFAULT_TELEGRAM_URL = "https://t.me/filmySkywebsite";
 const ITEMS_PER_PAGE = 30;
+const POSTER_CACHE_STORAGE_KEY = "filmysky_poster_text_cache_v2";
 const FALLBACK_POSTER = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#18181f"/><stop offset="100%" stop-color="#0b0b0e"/></linearGradient></defs><rect width="400" height="600" fill="url(#g)"/><circle cx="200" cy="260" r="38" fill="#e50914"/><polygon points="190,242 190,278 220,260" fill="#ffffff"/><text x="200" y="335" fill="#ffffff" font-family="Arial,sans-serif" font-size="24" font-weight="bold" text-anchor="middle">FILMYSKY</text><text x="200" y="365" fill="#a1a1aa" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">HD STREAMING &amp; DOWNLOAD</text></svg>`
 );
 const FALLBACK_BACKDROP = "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=1200&q=75";
 
-// Cache for text-based poster lookup results across the session
+// Persistent + in-memory cache for movie-name poster lookup
 const posterLookupCache = new Map();
 const posterLookupInFlight = new Map();
 
+try {
+  const savedCache = JSON.parse(localStorage.getItem(POSTER_CACHE_STORAGE_KEY) || "{}");
+  Object.entries(savedCache).forEach(([k, v]) => {
+    if (typeof v === "string" && v.startsWith("http")) {
+      posterLookupCache.set(k, v);
+    }
+  });
+} catch (e) {}
+
+function persistPosterCache() {
+  try {
+    const obj = {};
+    let count = 0;
+    for (const [k, v] of posterLookupCache.entries()) {
+      if (v && v.startsWith("http")) {
+        obj[k] = v;
+        count++;
+        if (count >= 400) break;
+      }
+    }
+    localStorage.setItem(POSTER_CACHE_STORAGE_KEY, JSON.stringify(obj));
+  } catch (e) {}
+}
+
 function cleanTitleForSearch(title) {
   return String(title || "")
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\[[^\]]*\]/g, " ")
     .replace(/\b(20\d{2}|19\d{2})\b/g, " ")
-    .replace(/\b(480p|720p|1080p|2160p|4k|uhd|hd|cam|web-?dl|webrip|bluray|dvdrip|hevc|x264|x265|10bit|esub|msub|hindi|dubbed|dual\s*audio|tamil|telugu|malayalam|kannada|english|season\s*\d+|s\d{1,2}|ep?\s*\d+|full\s*movie|complete|uncut|extended)\b/gi, " ")
-    .replace(/[\[\]()|._-]+/g, " ")
+    .replace(/\b(480p|720p|1080p|2160p|4k|uhd|hd|cam|hdtc|hdts|web-?dl|webrip|bluray|dvdrip|hdrip|hevc|x264|x265|10bit|esub|esubs|msub|hindi|dubbed|dual\s*audio|multi\s*audio|tamil|telugu|malayalam|kannada|english|bollywood|hollywood|south|movie|full\s*movie|season\s*\d+|s\d{1,2}|ep?\s*\d+|episode\s*\d+|complete|uncut|extended|org|original)\b/gi, " ")
+    .replace(/[|._:-]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
-async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
+function getPosterCacheKey(title, type = "movie", year = "") {
+  const cleaned = cleanTitleForSearch(title) || String(title || "").trim();
+  return `${cleaned.toLowerCase()}|${String(type || "movie").toLowerCase()}|${String(year || "").trim()}`;
+}
+
+function isPlaceholderOrMissingPoster(url) {
+  const u = String(url || "").trim().toLowerCase();
+  if (!u) return true;
+  if (u.startsWith("data:image/svg")) return true;
+  if (u.includes("placehold.co") || u.includes("via.placeholder.com") || u.includes("no-poster") || u.includes("noposter")) return true;
+  return false;
+}
+
+// JSONP helper (bypasses browser CORS blocks on iTunes / IMDb suggestion endpoints)
+function fetchJsonp(url, callbackParam = "callback", timeoutMs = 5500) {
+  return new Promise((resolve) => {
+    const cbName = "__filmysky_jsonp_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+    const script = document.createElement("script");
+    let settled = false;
+
+    const cleanup = () => {
+      if (settled) return;
+      settled = true;
+      delete window[cbName];
+      if (script.parentNode) script.parentNode.removeChild(script);
+    };
+
+    const timer = setTimeout(() => {
+      cleanup();
+      resolve(null);
+    }, timeoutMs);
+
+    window[cbName] = (data) => {
+      clearTimeout(timer);
+      cleanup();
+      resolve(data);
+    };
+
+    const sep = url.includes("?") ? "&" : "?";
+    script.src = `${url}${sep}${callbackParam}=${cbName}`;
+    script.async = true;
+    script.onerror = () => {
+      clearTimeout(timer);
+      cleanup();
+      resolve(null);
+    };
+    document.head.appendChild(script);
+  });
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = 5000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -1134,8 +1211,9 @@ async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
 async function resolvePosterByText(item) {
   if (!item || !item.title) return "";
   const queryTitle = cleanTitleForSearch(item.title) || item.title.trim();
-  const cacheKey = `${queryTitle.toLowerCase()}|${item.type}|${item.year || ""}`;
+  if (!queryTitle) return "";
 
+  const cacheKey = getPosterCacheKey(item.title, item.type, item.year);
   if (posterLookupCache.has(cacheKey)) {
     return posterLookupCache.get(cacheKey);
   }
@@ -1146,18 +1224,55 @@ async function resolvePosterByText(item) {
   const promise = (async () => {
     let foundUrl = "";
 
-    // 1. iTunes Search API (reliable JSON search by movie/TV title text)
+    // Source 1: Apple iTunes Search via JSONP (works reliably across all browsers without CORS issues)
     try {
-      const entity = item.type === "webseries" ? "tvSeason" : "movie";
-      const itunesUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(queryTitle)}&media=${item.type === "webseries" ? "tvShow" : "movie"}&entity=${entity}&limit=5`;
-      const itunesData = await fetchJsonWithTimeout(itunesUrl);
-      const match = itunesData?.results?.find(r => r.artworkUrl100);
-      if (match?.artworkUrl100) {
-        foundUrl = match.artworkUrl100.replace(/\/\d+x\d+bb\.jpg/i, "/600x900bb.jpg");
+      const mediaType = item.type === "webseries" ? "tvShow" : "movie";
+      const itunesUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(queryTitle)}&media=${mediaType}&limit=6`;
+      const itunesData = await fetchJsonp(itunesUrl, "callback");
+      const results = Array.isArray(itunesData?.results) ? itunesData.results : [];
+      const exactOrFirst = results.find(r => {
+        const track = String(r.trackName || r.collectionName || "").toLowerCase();
+        return track.includes(queryTitle.toLowerCase()) && r.artworkUrl100;
+      }) || results.find(r => r.artworkUrl100);
+
+      if (exactOrFirst?.artworkUrl100) {
+        foundUrl = exactOrFirst.artworkUrl100.replace(/\/\d+x\d+bb\.(jpg|png)/i, "/600x900bb.$1");
       }
     } catch (e) {}
 
-    // 2. Wikipedia / Wikimedia text search fallback for poster/cover image
+    // Source 2: iTunes All-Media fallback (catches South Indian / Bollywood / Anime titles indexed under general media)
+    if (!foundUrl) {
+      try {
+        const itunesAllUrl = `https://itunes.apple.com/search?term=${encodeURIComponent(queryTitle + (item.year ? " " + item.year : ""))}&limit=6`;
+        const itunesAllData = await fetchJsonp(itunesAllUrl, "callback");
+        const results = Array.isArray(itunesAllData?.results) ? itunesAllData.results : [];
+        const match = results.find(r => r.artworkUrl100 && (r.kind === "feature-movie" || r.kind === "tv-episode" || r.wrapperType === "collection"))
+          || results.find(r => r.artworkUrl100);
+        if (match?.artworkUrl100) {
+          foundUrl = match.artworkUrl100.replace(/\/\d+x\d+bb\.(jpg|png)/i, "/600x900bb.$1");
+        }
+      } catch (e) {}
+    }
+
+    // Source 3: IMDb Public Suggestion JSONP (covers Indian, South Hindi Dubbed, Bollywood, Hollywood & Web Series)
+    if (!foundUrl) {
+      try {
+        const slugQuery = queryTitle.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+        if (slugQuery) {
+          const firstChar = slugQuery[0];
+          const imdbSuggestUrl = `https://v3.sg.media-imdb.com/suggestion/${encodeURIComponent(firstChar)}/${encodeURIComponent(slugQuery)}.json`;
+          const imdbData = await fetchJsonp(imdbSuggestUrl, "callback");
+          const list = Array.isArray(imdbData?.d) ? imdbData.d : [];
+          const bestMatch = list.find(entry => entry?.i?.imageUrl && (entry.qid === "movie" || entry.qid === "tvSeries" || entry.qid === "tvMiniSeries"))
+            || list.find(entry => entry?.i?.imageUrl);
+          if (bestMatch?.i?.imageUrl) {
+            foundUrl = bestMatch.i.imageUrl.replace(/\._V1_.*\.(jpg|png)$/i, "._V1_SX500.$1");
+          }
+        }
+      } catch (e) {}
+    }
+
+    // Source 4: Wikipedia / Wikimedia API (supports CORS via origin=*)
     if (!foundUrl) {
       try {
         const searchTerms = `${queryTitle} ${item.type === "webseries" ? "series" : "film"}`;
@@ -1176,7 +1291,10 @@ async function resolvePosterByText(item) {
       } catch (e) {}
     }
 
-    posterLookupCache.set(cacheKey, foundUrl);
+    if (foundUrl) {
+      posterLookupCache.set(cacheKey, foundUrl);
+      persistPosterCache();
+    }
     posterLookupInFlight.delete(cacheKey);
     return foundUrl;
   })();
@@ -1185,43 +1303,57 @@ async function resolvePosterByText(item) {
   return promise;
 }
 
-function hydrateMissingPostersInBackground(items) {
+function applyResolvedPosterToDom(item, resolvedUrl) {
+  if (!item || !resolvedUrl) return;
+  item.poster = resolvedUrl;
+  if (!item.hasExplicitBackdrop) {
+    item.backdrop = resolvedUrl;
+  }
+
+  document.querySelectorAll(`img[data-item-id="${CSS.escape(item.id)}"]`).forEach(imgEl => {
+    const kind = imgEl.dataset.posterKind || "poster";
+    imgEl.dataset.errStage = "0";
+    imgEl.src = optimizeImageUrl(resolvedUrl, kind);
+  });
+
+  if (activeDetailItem && activeDetailItem.id === item.id) {
+    const detailPoster = document.getElementById("detail-poster");
+    if (detailPoster) {
+      detailPoster.dataset.errStage = "0";
+      detailPoster.src = optimizeImageUrl(resolvedUrl, "poster");
+    }
+    if (!item.hasExplicitBackdrop) {
+      const detailBackdrop = document.getElementById("detail-ambient-backdrop");
+      if (detailBackdrop) {
+        detailBackdrop.dataset.errStage = "0";
+        detailBackdrop.src = optimizeImageUrl(resolvedUrl, "backdrop");
+      }
+    }
+  }
+
+  if (featuredItems[currentHeroIndex]?.id === item.id) {
+    const heroImg = document.getElementById("hero-backdrop");
+    if (heroImg && !item.hasExplicitBackdrop) {
+      heroImg.dataset.errStage = "0";
+      heroImg.src = optimizeImageUrl(resolvedUrl, "backdrop");
+    }
+  }
+}
+
+async function hydrateMissingPostersInBackground(items) {
   const missingItems = (items || []).filter(i => !i.hasExplicitPoster);
   if (!missingItems.length) return;
 
-  missingItems.slice(0, 15).forEach(async (item) => {
-    const resolved = await resolvePosterByText(item);
-    if (!resolved) return;
-    item.poster = resolved;
-    if (!item.hasExplicitBackdrop) {
-      item.backdrop = resolved;
-    }
-
-    document.querySelectorAll(`img[data-item-id="${CSS.escape(item.id)}"]`).forEach(imgEl => {
-      if (imgEl.dataset.posterKind === "poster") {
-        imgEl.dataset.errStage = "0";
-        imgEl.src = optimizeImageUrl(resolved, "poster");
-      } else if (imgEl.dataset.posterKind === "backdrop") {
-        imgEl.dataset.errStage = "0";
-        imgEl.src = optimizeImageUrl(resolved, "backdrop");
+  const batchSize = 6;
+  for (let i = 0; i < missingItems.length; i += batchSize) {
+    const batch = missingItems.slice(i, i + batchSize);
+    await Promise.all(batch.map(async (item) => {
+      const resolved = await resolvePosterByText(item);
+      if (resolved) {
+        applyResolvedPosterToDom(item, resolved);
       }
-    });
-
-    if (activeDetailItem && activeDetailItem.id === item.id) {
-      const detailPoster = document.getElementById("detail-poster");
-      if (detailPoster) {
-        detailPoster.dataset.errStage = "0";
-        detailPoster.src = optimizeImageUrl(resolved, "poster");
-      }
-      if (!item.hasExplicitBackdrop) {
-        const detailBackdrop = document.getElementById("detail-ambient-backdrop");
-        if (detailBackdrop) {
-          detailBackdrop.dataset.errStage = "0";
-          detailBackdrop.src = optimizeImageUrl(resolved, "backdrop");
-        }
-      }
-    }
-  });
+    }));
+  }
 }
 
 function optimizeImageUrl(rawUrl, kind = "poster") {
@@ -1235,7 +1367,15 @@ function optimizeImageUrl(rawUrl, kind = "poster") {
     return clean.replace(/\/t\/p\/(original|w\d+)\//i, `/t/p/${targetSize}/`);
   }
 
-  if (clean.includes("wsrv.nl") || clean.includes("images.unsplash.com") || clean.includes("placehold.co") || clean.includes("mzstatic.com")) {
+  // Load trusted CDN posters directly without proxy re-encoding issues
+  if (
+    clean.includes("wsrv.nl") ||
+    clean.includes("images.unsplash.com") ||
+    clean.includes("placehold.co") ||
+    clean.includes("mzstatic.com") ||
+    clean.includes("media-amazon.com") ||
+    clean.includes("wikimedia.org")
+  ) {
     return clean;
   }
 
@@ -1251,12 +1391,12 @@ function optimizeImageUrl(rawUrl, kind = "poster") {
 function handleImageError(imgEl, rawPrimary, rawSecondary = "") {
   if (!imgEl) return;
   const stage = Number(imgEl.dataset.errStage || "0");
-  if (stage === 0 && rawPrimary && imgEl.src !== rawPrimary) {
+  if (stage === 0 && rawPrimary && !isPlaceholderOrMissingPoster(rawPrimary) && imgEl.src !== rawPrimary) {
     imgEl.dataset.errStage = "1";
     imgEl.src = rawPrimary;
     return;
   }
-  if (stage <= 1 && rawSecondary && imgEl.src !== rawSecondary) {
+  if (stage <= 1 && rawSecondary && !isPlaceholderOrMissingPoster(rawSecondary) && imgEl.src !== rawSecondary) {
     imgEl.dataset.errStage = "2";
     imgEl.src = rawSecondary;
     return;
@@ -1266,11 +1406,10 @@ function handleImageError(imgEl, rawPrimary, rawSecondary = "") {
   const matchedItem = allItems.find(x => x.id === itemId);
   if (matchedItem && !imgEl.dataset.textLookupTried) {
     imgEl.dataset.textLookupTried = "1";
+    matchedItem.hasExplicitPoster = false;
     resolvePosterByText(matchedItem).then(found => {
       if (found) {
-        matchedItem.poster = found;
-        imgEl.dataset.errStage = "0";
-        imgEl.src = optimizeImageUrl(found, "poster");
+        applyResolvedPosterToDom(matchedItem, found);
       } else {
         imgEl.onerror = null;
         imgEl.src = FALLBACK_POSTER;
@@ -1661,18 +1800,22 @@ function buildPlayerUrl(id, mediaType = "movie", season = 1, episode = 1, mode =
 function normalizeRecord(id, raw) {
   if (!raw || typeof raw !== "object") return null;
   const title = String(raw.title || raw.name || "Untitled Release").trim();
-  const explicitPoster = String(raw.poster || raw.image || raw.thumbnail || raw.posterUrl || "").trim();
-  const explicitBackdrop = String(raw.backdrop || raw.banner || raw.cover || "").trim();
+  const type = String(raw.type || (raw.seasons ? "webseries" : "movie")).toLowerCase();
+  const year = String(raw.year || "2026").trim();
 
-  const cachedPoster = posterLookupCache.get(`${cleanTitleForSearch(title).toLowerCase()}|${String(raw.type || "movie").toLowerCase()}|${String(raw.year || "2026").trim()}`) || "";
+  const rawPosterCandidate = String(raw.poster || raw.image || raw.thumbnail || raw.posterUrl || "").trim();
+  const rawBackdropCandidate = String(raw.backdrop || raw.banner || raw.cover || "").trim();
+
+  const explicitPoster = isPlaceholderOrMissingPoster(rawPosterCandidate) ? "" : rawPosterCandidate;
+  const explicitBackdrop = isPlaceholderOrMissingPoster(rawBackdropCandidate) ? "" : rawBackdropCandidate;
+
+  const cachedPoster = posterLookupCache.get(getPosterCacheKey(title, type, year)) || "";
   const poster = explicitPoster || cachedPoster || FALLBACK_POSTER;
   const backdrop = explicitBackdrop || explicitPoster || cachedPoster || FALLBACK_BACKDROP;
 
-  const type = String(raw.type || (raw.seasons ? "webseries" : "movie")).toLowerCase();
   const category = String(raw.category || (type === "webseries" ? "Web Series" : "Bollywood")).trim();
   const language = String(raw.language || "Hindi").trim();
   const rating = String(raw.rating || "7.5").trim();
-  const year = String(raw.year || "2026").trim();
   const isFeatured = Boolean(raw.isFeatured || raw.featured || raw.slider);
   const priority = typeof raw.priority === "number" ? raw.priority : Number(raw.priority || 0);
   const createdAt = raw.updatedAt || raw.createdAt || "";
@@ -2147,6 +2290,12 @@ function renderGrid() {
       </article>
     `;
   }).join("");
+
+  // Trigger text-based poster lookup immediately for any visible cards missing posters
+  const missingOnPage = pageItems.filter(i => !i.hasExplicitPoster);
+  if (missingOnPage.length) {
+    hydrateMissingPostersInBackground(missingOnPage);
+  }
 }
 
 function renderPagination() {
@@ -2244,13 +2393,8 @@ function openDetailsPage(id, scrollToDownloads = false) {
 
   if (!item.hasExplicitPoster) {
     resolvePosterByText(item).then(found => {
-      if (found && activeDetailItem?.id === item.id) {
-        item.poster = found;
-        const pImg = document.getElementById("detail-poster");
-        if (pImg) {
-          pImg.dataset.errStage = "0";
-          pImg.src = optimizeImageUrl(found, "poster");
-        }
+      if (found) {
+        applyResolvedPosterToDom(item, found);
       }
     });
   }
@@ -2447,6 +2591,11 @@ function openDetailsPage(id, scrollToDownloads = false) {
       <h4 class="mt-2 text-xs font-bold text-white line-clamp-2 group-hover:text-amber-400">${escapeHtml(rel.title)}</h4>
     </article>
   `).join("");
+
+  const missingRelated = fallbackRelated.filter(r => !r.hasExplicitPoster);
+  if (missingRelated.length) {
+    hydrateMissingPostersInBackground(missingRelated);
+  }
 
   updateUrlAndSeo(item);
 
@@ -3060,8 +3209,8 @@ async function saveMovieToFirebase(e) {
   if (!posterVal) {
     posterVal = await resolvePosterByText({ title: titleVal, type, year: yearVal });
   }
-  const finalPoster = posterVal || FALLBACK_POSTER;
-  const finalBackdrop = backdropInputVal || posterVal || FALLBACK_BACKDROP;
+  const finalPoster = posterVal || "";
+  const finalBackdrop = backdropInputVal || posterVal || "";
 
   const watchLinks = [];
   if (tmdbId) {

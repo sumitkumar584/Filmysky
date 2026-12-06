@@ -52,6 +52,7 @@
   </script>
   <script id="seo-schema-list" type="application/ld+json">{}</script>
   <script id="seo-schema-item" type="application/ld+json">{}</script>
+  <script id="seo-schema-breadcrumb" type="application/ld+json">{}</script>
   <script id="seo-schema-faq" type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -163,16 +164,133 @@
       );
     }
 
+    /* Futuristic VIP Details Page Styling */
+    .vip-cinema-shell {
+      position: relative;
+      border-radius: 26px;
+      background: radial-gradient(circle at top right, rgba(229, 9, 20, 0.16), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(0, 198, 194, 0.14), transparent 50%),
+                  linear-gradient(145deg, #0b0b12 0%, #07070b 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.96), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
     .details-hero-vignette {
       background:
-        linear-gradient(90deg, rgba(7, 7, 10, 0.96) 0%, rgba(7, 7, 10, 0.82) 55%, rgba(7, 7, 10, 0.55) 100%),
-        linear-gradient(180deg, rgba(7, 7, 10, 0.25) 0%, rgba(7, 7, 10, 0.98) 100%);
+        linear-gradient(90deg, rgba(6, 6, 10, 0.97) 0%, rgba(6, 6, 10, 0.84) 55%, rgba(6, 6, 10, 0.62) 100%),
+        linear-gradient(180deg, rgba(6, 6, 10, 0.35) 0%, rgba(6, 6, 10, 0.99) 100%);
     }
 
     .glass-panel {
-      background: rgba(18, 18, 25, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(16, 16, 24, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Custom Reference-Matched Pill Download & Watch Buttons */
+    .vip-pill-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .vip-quality-heading {
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .vip-quality-cyan {
+      color: #00b8d4;
+      text-shadow: 0 0 14px rgba(0, 184, 212, 0.45);
+    }
+
+    .vip-quality-purple {
+      color: #a78bfa;
+      text-shadow: 0 0 14px rgba(167, 139, 250, 0.45);
+    }
+
+    .vip-quality-gold {
+      color: #fbbf24;
+      text-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+    }
+
+    .vip-pill-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 440px;
+      min-height: 58px;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.2s ease;
+    }
+
+    .vip-pill-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+      transform: skewX(-24deg);
+      transition: left 0.6s ease;
+    }
+
+    .vip-pill-btn:hover::after {
+      left: 135%;
+    }
+
+    .vip-pill-btn:hover {
+      transform: translateY(-2px) scale(1.015);
+      filter: brightness(1.06);
+    }
+
+    .vip-pill-btn:active {
+      transform: scale(0.975);
+    }
+
+    /* Cyan -> Emerald Gradient (720p / Primary Download) */
+    .vip-pill-cyan-green {
+      background: linear-gradient(90deg, #00b4c6 0%, #00c49a 50%, #00d463 100%);
+      box-shadow: 0 10px 28px rgba(0, 196, 154, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .vip-pill-cyan-green:hover {
+      box-shadow: 0 14px 36px rgba(0, 212, 99, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* Red -> Orange/Amber Gradient (1080p / Secondary Download & Watch) */
+    .vip-pill-red-orange {
+      background: linear-gradient(90deg, #ff0800 0%, #ff5500 52%, #ffae00 100%);
+      box-shadow: 0 10px 28px rgba(255, 68, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .vip-pill-red-orange:hover {
+      box-shadow: 0 14px 36px rgba(255, 136, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* Royal Purple -> Electric Blue Gradient (480p / 4K Extra Mirror) */
+    .vip-pill-purple-blue {
+      background: linear-gradient(90deg, #6d28d9 0%, #3b82f6 52%, #06b6d4 100%);
+      box-shadow: 0 10px 28px rgba(59, 130, 246, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .telegram-fab {
@@ -376,43 +494,70 @@
       </section>
     </div>
 
-    <!-- CINEMA-GRADE PREMIUM OTT DETAILS PAGE VIEW -->
-    <section id="details-page" class="hidden space-y-6">
+    <!-- ===================================================================== -->
+    <!-- FUTURISTIC VIP CINEMA DETAILS PAGE VIEW (WITH PILL BUTTONS & RICH SEO) -->
+    <!-- ===================================================================== -->
+    <section id="details-page" class="hidden space-y-7">
+      <!-- Top Action & SEO Breadcrumb Bar -->
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <button onclick="closeDetailsPage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#15151d] hover:bg-[#20202b] border border-white/15 text-xs sm:text-sm font-extrabold text-white transition">
-          <span>← Back to FilmySky</span>
-        </button>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button onclick="closeDetailsPage()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#15151e] hover:bg-[#20202d] border border-white/15 text-xs sm:text-sm font-extrabold text-white transition shadow-lg">
+            <span>← Back to FilmySky</span>
+          </button>
+          <nav aria-label="Breadcrumb" class="hidden sm:flex items-center gap-1.5 text-xs text-zinc-400 bg-[#101017] px-3.5 py-2 rounded-full border border-white/10">
+            <button onclick="closeDetailsPage()" class="hover:text-white font-semibold">Home</button>
+            <span>/</span>
+            <span id="detail-breadcrumb-cat" class="text-amber-400 font-bold">Movies</span>
+            <span>/</span>
+            <span id="detail-breadcrumb-title" class="text-zinc-200 truncate max-w-[200px]">Title</span>
+          </nav>
+        </div>
+
         <div class="flex items-center gap-2">
-          <button onclick="shareDetailMovie()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
+          <button onclick="shareDetailMovie()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-xs font-extrabold text-white transition">
             🔗 Share
           </button>
-          <button id="detail-popup-watch-btn" class="px-4 py-2 rounded-xl bg-[#e50914] hover:bg-red-700 text-xs font-extrabold text-white transition">
+          <button id="detail-popup-watch-btn" class="px-4 py-2 rounded-full bg-gradient-to-r from-[#e50914] to-amber-600 hover:brightness-110 text-xs font-extrabold text-white shadow-lg shadow-red-600/30 transition">
             ⛶ Cinema Popup
           </button>
         </div>
       </div>
 
-      <div class="relative rounded-3xl overflow-hidden border border-white/15 bg-[#0b0b10] shadow-[0_20px_60px_rgba(0,0,0,0.95)]">
+      <!-- VIP HERO SHOWCASE CARD -->
+      <div class="vip-cinema-shell overflow-hidden">
         <div class="absolute inset-0 pointer-events-none overflow-hidden">
-          <img id="detail-ambient-backdrop" src="" alt="" class="w-full h-full object-cover object-center scale-110 blur-md opacity-35" />
+          <img id="detail-ambient-backdrop" src="" alt="" class="w-full h-full object-cover object-center scale-110 blur-md opacity-40" />
           <div class="details-hero-vignette absolute inset-0"></div>
         </div>
 
-        <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 p-5 sm:p-8 items-center">
-          <div class="md:col-span-4 lg:col-span-3 max-w-[230px] sm:max-w-[260px] mx-auto md:mx-0 w-full">
-            <div class="poster-card-frame shadow-[0_16px_40px_rgba(224,122,22,0.3)]">
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-9 p-5 sm:p-9 items-center">
+          <!-- VIP Poster Frame -->
+          <div class="md:col-span-4 lg:col-span-3 max-w-[240px] sm:max-w-[270px] mx-auto md:mx-0 w-full">
+            <div class="poster-card-frame shadow-[0_20px_50px_rgba(224,122,22,0.42)] ring-2 ring-amber-400/30">
               <span id="detail-badge" class="ribbon-badge">HD</span>
               <img id="detail-poster" src="" alt="Poster" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-3 text-center">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[10px] font-black tracking-widest text-amber-300 uppercase">
+                  ✦ VIP ULTRA HD EDITION
+                </span>
+              </div>
             </div>
           </div>
 
+          <!-- VIP Title, Metadata & Futuristic Pill Action Buttons -->
           <div class="md:col-span-8 lg:col-span-9 flex flex-col justify-between space-y-5">
             <div class="space-y-3">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e50914]/20 border border-[#e50914]/40 text-[11px] font-black uppercase tracking-widest text-red-300">
-                <span>● FILMYSKY PREMIERE STREAM</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#e50914]/30 to-amber-500/20 border border-amber-400/40 text-[11px] font-black uppercase tracking-widest text-amber-200 shadow">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  <span>FILMYSKY VIP CINEMA STREAM</span>
+                </span>
+                <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[11px] font-extrabold text-cyan-300">
+                  ⚡ FAST CLOUD MIRRORS
+                </span>
               </div>
 
-              <h1 id="detail-title" class="text-2xl sm:text-4xl font-black text-white leading-tight tracking-tight drop-shadow">
+              <h1 id="detail-title" class="text-2xl sm:text-4xl lg:text-[40px] font-black text-white leading-tight tracking-tight drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
                 Movie Title
               </h1>
 
@@ -421,36 +566,72 @@
               <p id="detail-description" class="text-xs sm:text-sm text-zinc-200/90 leading-relaxed max-w-3xl"></p>
             </div>
 
-            <div class="glass-panel rounded-2xl p-4 border border-white/10 space-y-3">
-              <div class="flex flex-wrap items-center gap-3">
-                <button id="detail-play-now-btn" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#e50914] to-red-600 hover:from-red-600 hover:to-red-500 text-white font-black text-sm sm:text-base shadow-xl shadow-red-600/35 transition active:scale-95">
-                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  <span>WATCH ONLINE</span>
-                </button>
-                <button id="detail-main-download-btn" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm sm:text-base border border-emerald-300/40 shadow-xl shadow-emerald-600/35 transition active:scale-95">
-                  <span>⬇ DOWNLOAD NOW</span>
-                </button>
+            <!-- VIP Action Center with Reference Pill Design -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-white/15 shadow-2xl space-y-5">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-center">
+                <!-- Watch Online Pill Button -->
+                <div class="vip-pill-stack">
+                  <span class="vip-quality-heading vip-quality-gold">Online Theater</span>
+                  <button id="detail-play-now-btn" class="vip-pill-btn vip-pill-red-orange">
+                    <span class="text-lg">⚡</span>
+                    <span>Click Here To Watch</span>
+                    <span class="inline-flex items-center justify-center w-5 h-6 rounded border-2 border-white/85 text-[11px] font-black">▶</span>
+                  </button>
+                </div>
+
+                <!-- Primary Direct Download Pill Button -->
+                <div id="detail-hero-dl-box" class="vip-pill-stack">
+                  <span id="detail-hero-dl-quality" class="vip-quality-heading vip-quality-cyan">720p / 1080p HD</span>
+                  <button id="detail-main-download-btn" class="vip-pill-btn vip-pill-cyan-green">
+                    <span class="text-lg">⚡</span>
+                    <span>Click Here To Download</span>
+                    <span class="inline-flex items-center justify-center w-5 h-6 rounded border-2 border-white/85 text-[11px] font-black">⬇</span>
+                  </button>
+                </div>
               </div>
-              <div id="detail-id-summary" class="flex flex-wrap items-center gap-2 text-[11px] text-zinc-400"></div>
+
+              <div id="detail-id-summary" class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-[11px] text-zinc-400"></div>
             </div>
           </div>
         </div>
       </div>
 
-      <div id="detail-player-section" class="rounded-3xl bg-[#0d0d13] border border-white/10 overflow-hidden shadow-2xl">
-        <div class="px-5 py-4 bg-[#13131b] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#e50914] animate-pulse"></span>
-            <h2 class="text-xs sm:text-sm font-black uppercase tracking-wider text-white">Online Theater Player</h2>
+      <!-- VIP TECHNICAL SPECIFICATIONS BAR -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-[#0e0e16] border border-white/10 p-4 text-center">
+          <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Video Quality</p>
+          <p id="detail-spec-quality" class="text-sm sm:text-base font-black text-cyan-400 mt-1">480p • 720p • 1080p</p>
+        </div>
+        <div class="rounded-2xl bg-[#0e0e16] border border-white/10 p-4 text-center">
+          <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Audio Language</p>
+          <p id="detail-spec-lang" class="text-sm sm:text-base font-black text-amber-400 mt-1">Hindi Dubbed</p>
+        </div>
+        <div class="rounded-2xl bg-[#0e0e16] border border-white/10 p-4 text-center">
+          <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">Category &amp; Format</p>
+          <p id="detail-spec-cat" class="text-sm sm:text-base font-black text-emerald-400 mt-1">Full HD Movie</p>
+        </div>
+        <div class="rounded-2xl bg-[#0e0e16] border border-white/10 p-4 text-center">
+          <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-bold">IMDb / Release</p>
+          <p id="detail-spec-rating" class="text-sm sm:text-base font-black text-purple-400 mt-1">★ 8.2 (2026)</p>
+        </div>
+      </div>
+
+      <!-- ONLINE THEATER PLAYER -->
+      <div id="detail-player-section" class="rounded-3xl bg-[#0b0b12] border border-white/15 overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
+        <div class="px-5 py-4 bg-gradient-to-r from-[#14141f] via-[#181824] to-[#14141f] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-[#e50914] animate-pulse shadow-[0_0_12px_#e50914]"></span>
+            <h2 class="text-xs sm:text-sm font-black uppercase tracking-wider text-white">VIP Online Theater Player</h2>
           </div>
           <div id="detail-servers" class="flex flex-wrap gap-2"></div>
         </div>
         <div id="detail-player-wrapper" class="relative w-full aspect-video bg-black flex items-center justify-center">
-          <p class="text-xs text-zinc-400">Select a server above or click Watch Online</p>
+          <p class="text-xs text-zinc-400">Select a server above or click Click Here To Watch</p>
         </div>
       </div>
 
-      <div id="detail-seasons-box" class="hidden rounded-3xl bg-[#0d0d13] border border-amber-500/25 p-5 sm:p-6 space-y-4 shadow-xl">
+      <!-- WEB SERIES SEASONS & EPISODES -->
+      <div id="detail-seasons-box" class="hidden rounded-3xl bg-[#0d0d15] border border-amber-500/30 p-5 sm:p-7 space-y-4 shadow-xl">
         <div class="flex items-center justify-between">
           <h2 class="text-sm sm:text-base font-black uppercase tracking-wider text-amber-400">📺 Seasons &amp; Episodes</h2>
           <span class="text-[11px] text-zinc-400 font-semibold">Select season to stream or download</span>
@@ -459,38 +640,51 @@
         <div id="detail-episode-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
 
-      <div id="detail-downloads-section" class="rounded-3xl bg-gradient-to-br from-emerald-950/35 via-[#0d0d13] to-[#0d0d13] border border-emerald-500/35 p-5 sm:p-7 space-y-4 shadow-2xl">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-xl bg-emerald-600/25 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-black">⬇</span>
-            <div>
-              <h2 class="text-sm sm:text-base font-black uppercase tracking-wider text-emerald-300">High-Speed Quality Download Links</h2>
-              <p class="text-[11px] text-zinc-400">Direct 480p, 720p, 1080p &amp; 4K server mirrors</p>
-            </div>
-          </div>
-          <span id="detail-dl-count" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-extrabold text-emerald-300"></span>
+      <!-- REFERENCE-DESIGNED HIGH-SPEED QUALITY DOWNLOAD CENTER -->
+      <div id="detail-downloads-section" class="rounded-3xl bg-[#1c1c21] border border-white/15 p-6 sm:p-9 space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.95)]">
+        <div class="flex flex-col items-center text-center space-y-1.5 pb-2 border-b border-white/10">
+          <span class="px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-black uppercase tracking-widest text-emerald-300">
+            ⚡ DIRECT HIGH-SPEED CLOUD DOWNLOADS
+          </span>
+          <h2 class="text-lg sm:text-2xl font-black text-white tracking-tight">Select Video Quality to Download</h2>
+          <p id="detail-dl-count" class="text-xs text-zinc-400 font-semibold"></p>
         </div>
-        <div id="detail-downloads-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+
+        <!-- Stacked Centered Quality Heading + Curved Pill Buttons (Matches Screenshot) -->
+        <div id="detail-downloads-list" class="flex flex-col items-center justify-center gap-7 py-2"></div>
       </div>
 
-      <div class="rounded-2xl bg-[#0e0e14] border border-white/10 p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
-          <div class="flex items-center gap-3">
-            <span class="w-10 h-10 rounded-full bg-[#229ed9]/20 border border-[#229ed9]/40 flex items-center justify-center text-[#2aabee] shrink-0">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      <!-- TELEGRAM CHANNEL + FULL SEO TAGS & KEYWORDS VAULT -->
+      <div class="rounded-3xl bg-[#0d0d14] border border-white/12 p-5 sm:p-7 space-y-6 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
+          <div class="flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-full bg-[#229ed9]/20 border border-[#229ed9]/50 flex items-center justify-center text-[#2aabee] shrink-0">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
             </span>
             <div>
-              <p class="text-xs sm:text-sm font-extrabold text-white">Join Official FilmySky Telegram Channel</p>
-              <p class="text-[11px] text-zinc-400">Get instant notifications for newly added movies, web series &amp; backup domains</p>
+              <p class="text-sm sm:text-base font-black text-white">Join Official FilmySky Telegram Channel</p>
+              <p class="text-xs text-zinc-400">Get instant alerts for new Bollywood, South Hindi Dubbed, Hollywood &amp; Web Series releases</p>
             </div>
           </div>
-          <a id="detail-telegram-btn" href="https://t.me/filmySkywebsite" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#229ed9] hover:bg-[#2aabee] text-white text-xs font-extrabold transition shrink-0">
+          <a id="detail-telegram-btn" href="https://t.me/filmySkywebsite" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-[#229ed9] to-[#00b4c6] hover:brightness-110 text-white text-xs font-black tracking-wide shadow-lg shadow-sky-500/25 transition shrink-0">
             <span id="detail-telegram-label">Join Official Telegram</span>
           </a>
         </div>
-        <div id="detail-tags" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- Rich SEO Tags & Search Keywords Section -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-400 flex items-center gap-2">
+              <span>#</span> SEO Tags, Search Keywords &amp; Indexed Queries
+            </h3>
+            <span class="text-[11px] text-zinc-500 font-semibold">Click any tag to explore</span>
+          </div>
+          <div id="detail-tags" class="flex flex-wrap gap-2"></div>
+          <p id="detail-seo-paragraph" class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed pt-2 border-t border-white/5"></p>
+        </div>
       </div>
 
+      <!-- RELATED RELEASES -->
       <div class="space-y-3 pt-2">
         <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
           <span class="w-1.5 h-5 rounded-full bg-[#e50914]"></span>
@@ -742,15 +936,15 @@
           <div class="grid grid-cols-3 gap-2">
             <div>
               <label class="block text-zinc-400 mb-1 font-semibold">Year</label>
-              <input id="f-year" value="2026" class="w-full bg-[#17171f] border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none" />
+              <input id="f-year" value="2026" class="w-full bg-[#17171f] border border-white/15 rounded-xl px-3.5 py-2.5 text-white outline-none" />
             </div>
             <div>
               <label class="block text-zinc-400 mb-1 font-semibold">Rating</label>
-              <input id="f-rating" value="8.2" class="w-full bg-[#17171f] border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none" />
+              <input id="f-rating" value="8.2" class="w-full bg-[#17171f] border border-white/15 rounded-xl px-3.5 py-2.5 text-white outline-none" />
             </div>
             <div>
               <label class="block text-zinc-400 mb-1 font-semibold">Priority</label>
-              <input id="f-priority" type="number" value="10" class="w-full bg-[#17171f] border border-white/15 rounded-xl px-3 py-2.5 text-white outline-none" />
+              <input id="f-priority" type="number" value="10" class="w-full bg-[#17171f] border border-white/15 rounded-xl px-3.5 py-2.5 text-white outline-none" />
             </div>
           </div>
           <div>
@@ -1522,7 +1716,13 @@
         year,
         badge,
         type === "webseries" ? "Web Series" : "Full Movie",
-        "FilmySky"
+        `${title} Download`,
+        `${title} ${year} Full Movie`,
+        `${title} 480p 720p 1080p`,
+        `${category} ${year}`,
+        `${language} Movie`,
+        "FilmySky",
+        "FilmyFly"
       ].filter(Boolean)));
 
       return {
@@ -1867,6 +2067,25 @@
       `).join("");
     }
 
+    function getPillVariantByQuality(qualityText = "", index = 0) {
+      const q = String(qualityText || "").toLowerCase();
+      if (q.includes("1080") || q.includes("full hd")) {
+        return { headingClass: "vip-quality-purple", btnClass: "vip-pill-red-orange", displayLabel: "1080p" };
+      }
+      if (q.includes("720")) {
+        return { headingClass: "vip-quality-cyan", btnClass: "vip-pill-cyan-green", displayLabel: "720p" };
+      }
+      if (q.includes("480")) {
+        return { headingClass: "vip-quality-cyan", btnClass: "vip-pill-purple-blue", displayLabel: "480p" };
+      }
+      if (q.includes("4k") || q.includes("2160")) {
+        return { headingClass: "vip-quality-gold", btnClass: "vip-pill-red-orange", displayLabel: "4K Ultra HD" };
+      }
+      return index % 2 === 0
+        ? { headingClass: "vip-quality-cyan", btnClass: "vip-pill-cyan-green", displayLabel: qualityText || "720p HD" }
+        : { headingClass: "vip-quality-purple", btnClass: "vip-pill-red-orange", displayLabel: qualityText || "1080p Full HD" };
+    }
+
     function openDetailsPage(id, scrollToDownloads = false) {
       const item = allItems.find(x => String(x.id) === String(id));
       if (!item) return;
@@ -1874,6 +2093,22 @@
       activeDetailItem = item;
       document.getElementById("home-catalog-view").classList.add("hidden");
       document.getElementById("details-page").classList.remove("hidden");
+
+      // Breadcrumb updates
+      const bcCat = document.getElementById("detail-breadcrumb-cat");
+      const bcTitle = document.getElementById("detail-breadcrumb-title");
+      if (bcCat) bcCat.textContent = item.category;
+      if (bcTitle) bcTitle.textContent = item.title;
+
+      // Technical Specs Grid updates
+      const specQuality = document.getElementById("detail-spec-quality");
+      const specLang = document.getElementById("detail-spec-lang");
+      const specCat = document.getElementById("detail-spec-cat");
+      const specRating = document.getElementById("detail-spec-rating");
+      if (specQuality) specQuality.textContent = `480p • 720p • 1080p (${item.badge})`;
+      if (specLang) specLang.textContent = item.language;
+      if (specCat) specCat.textContent = `${item.category} (${item.type === "webseries" ? "Series" : "Movie"})`;
+      if (specRating) specRating.textContent = `★ ${item.rating} / 10 (${item.year})`;
 
       const ambientImg = document.getElementById("detail-ambient-backdrop");
       ambientImg.dataset.errStage = "0";
@@ -1892,19 +2127,19 @@
       document.getElementById("detail-description").textContent = item.description;
 
       document.getElementById("detail-meta-badges").innerHTML = `
-        <span class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300">★ ${escapeHtml(item.rating)} / 10</span>
-        <span class="px-3 py-1 rounded-lg bg-white/10 text-zinc-200">${escapeHtml(item.year)}</span>
-        <span class="px-3 py-1 rounded-lg bg-white/10 text-zinc-200">${escapeHtml(item.category)}</span>
-        <span class="px-3 py-1 rounded-lg bg-white/10 text-zinc-200">${escapeHtml(item.language)}</span>
-        <span class="px-3 py-1 rounded-lg bg-red-600/25 border border-red-500/40 text-red-200">${escapeHtml(item.badge)}</span>
-        ${item.imdbId ? `<span class="px-3 py-1 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-300">IMDb: ${escapeHtml(item.imdbId)}</span>` : ""}
-        ${item.tmdbId ? `<span class="px-3 py-1 rounded-lg bg-purple-500/20 border border-purple-500/40 text-purple-300">TMDB: ${escapeHtml(item.tmdbId)}</span>` : ""}
+        <span class="px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 shadow">★ ${escapeHtml(item.rating)} / 10</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-zinc-100">${escapeHtml(item.year)}</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-zinc-100">${escapeHtml(item.category)}</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/10 text-zinc-100">${escapeHtml(item.language)}</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-red-600/30 border border-red-500/45 text-red-200">${escapeHtml(item.badge)}</span>
+        ${item.imdbId ? `<span class="px-3.5 py-1.5 rounded-full bg-sky-500/20 border border-sky-500/40 text-sky-300">IMDb: ${escapeHtml(item.imdbId)}</span>` : ""}
+        ${item.tmdbId ? `<span class="px-3.5 py-1.5 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300">TMDB: ${escapeHtml(item.tmdbId)}</span>` : ""}
       `;
 
       document.getElementById("detail-id-summary").innerHTML = [
         item.tmdbId
-          ? `<span>Active Player: <strong class="text-amber-300">TMDB (${escapeHtml(item.tmdbId)})</strong> → ${escapeHtml(buildPlayerUrl(item.tmdbId, item.type, 1, 1, "default"))}</span>`
-          : (item.imdbId ? `<span>Active Player (Auto-Shifted): <strong class="text-sky-300">IMDb (${escapeHtml(item.imdbId)})</strong> → ${escapeHtml(buildPlayerUrl(item.imdbId, item.type, 1, 1, "default"))}</span>` : ""),
+          ? `<span>Active VIP Player: <strong class="text-amber-300">TMDB (${escapeHtml(item.tmdbId)})</strong></span>`
+          : (item.imdbId ? `<span>Active VIP Player: <strong class="text-sky-300">IMDb (${escapeHtml(item.imdbId)})</strong></span>` : ""),
         item.tmdbId && item.imdbId
           ? `<span>Backup Server: <strong class="text-sky-300">IMDb (${escapeHtml(item.imdbId)})</strong></span>`
           : ""
@@ -1928,28 +2163,29 @@
       popupBtn.onclick = () => openWatchModal(item.id);
 
       const dlLinks = getDownloadCandidates(item);
+      const heroDlBox = document.getElementById("detail-hero-dl-box");
+      const heroDlQuality = document.getElementById("detail-hero-dl-quality");
       const mainDlBtn = document.getElementById("detail-main-download-btn");
       if (dlLinks.length) {
-        mainDlBtn.classList.remove("hidden");
-        mainDlBtn.innerHTML = `<span>⬇ DOWNLOAD ${escapeHtml(dlLinks[0].quality || "NOW")}</span>`;
+        heroDlBox.classList.remove("hidden");
+        heroDlQuality.textContent = dlLinks[0].quality || "720p / 1080p HD";
         mainDlBtn.onclick = () => {
           document.getElementById("detail-downloads-section").scrollIntoView({ behavior: "smooth", block: "start" });
-          window.open(dlLinks[0].url, "_blank", "noopener,noreferrer");
         };
       } else {
-        mainDlBtn.classList.add("hidden");
+        heroDlBox.classList.add("hidden");
       }
 
       const detailServersEl = document.getElementById("detail-servers");
       if (streamLinks.length) {
         detailServersEl.innerHTML = streamLinks.map((srv, idx) => `
-          <button onclick="selectDetailServer(${idx})" class="detail-srv-btn px-3 py-1.5 rounded-lg text-xs font-extrabold ${idx === 0 ? "bg-[#e50914] text-white" : "bg-[#171720] text-zinc-200 border border-white/10 hover:border-white/30"} transition">
-            ▶ ${escapeHtml(srv.label)}
+          <button onclick="selectDetailServer(${idx})" class="detail-srv-btn px-4 py-2 rounded-full text-xs font-extrabold ${idx === 0 ? "bg-gradient-to-r from-[#ff0800] to-[#ff7b00] text-white shadow-lg shadow-red-600/30" : "bg-[#171722] text-zinc-200 border border-white/15 hover:border-white/40"} transition">
+            ⚡ ${escapeHtml(srv.label)}
           </button>
         `).join("");
         renderIntoContainer(document.getElementById("detail-player-wrapper"), streamLinks[0].url);
       } else if (firstEpUrl) {
-        detailServersEl.innerHTML = `<button class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#e50914] text-white">▶ Episode 1 Stream</button>`;
+        detailServersEl.innerHTML = `<button class="px-4 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#ff0800] to-[#ff7b00] text-white">⚡ Episode 1 Stream</button>`;
         renderIntoContainer(document.getElementById("detail-player-wrapper"), firstEpUrl);
       } else {
         detailServersEl.innerHTML = "";
@@ -1960,27 +2196,34 @@
         `;
       }
 
+      // Render Reference-Matched Pill Download Buttons (720p Cyan-Green & 1080p Red-Orange)
       const dlContainer = document.getElementById("detail-downloads-list");
-      document.getElementById("detail-dl-count").textContent = `${dlLinks.length} Quality Mirror${dlLinks.length === 1 ? "" : "s"}`;
+      document.getElementById("detail-dl-count").textContent = `${dlLinks.length} Verified High-Speed Mirror${dlLinks.length === 1 ? "" : "s"}`;
       if (dlLinks.length) {
-        dlContainer.innerHTML = dlLinks.map(dl => `
-          <a href="${escapeHtml(dl.url)}" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs sm:text-sm border border-emerald-300/35 shadow-lg shadow-emerald-600/25 transition active:scale-[0.98]">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="text-base shrink-0">⬇</span>
-              <span class="truncate">${escapeHtml(dl.label)}</span>
+        dlContainer.innerHTML = dlLinks.map((dl, idx) => {
+          const styleSpec = getPillVariantByQuality(dl.quality || dl.label, idx);
+          return `
+            <div class="vip-pill-stack">
+              <div class="vip-quality-heading ${styleSpec.headingClass}">
+                ${escapeHtml(styleSpec.displayLabel)}
+              </div>
+              <a href="${escapeHtml(dl.url)}" target="_blank" rel="noopener noreferrer" class="vip-pill-btn ${styleSpec.btnClass}">
+                <span class="text-lg">⚡</span>
+                <span>Click Here To Download</span>
+                <span class="inline-flex items-center justify-center w-4 h-6 rounded border-2 border-white/90 text-[10px] font-black">⬇</span>
+              </a>
             </div>
-            <span class="px-2.5 py-1 rounded-lg bg-black/35 text-emerald-100 text-[11px] font-extrabold shrink-0">${escapeHtml(dl.quality || "HD")}</span>
-          </a>
-        `).join("");
+          `;
+        }).join("");
       } else {
-        dlContainer.innerHTML = `<p class="text-xs text-zinc-500 col-span-full">Quality download links will appear here once added in Firebase.</p>`;
+        dlContainer.innerHTML = `<p class="text-xs text-zinc-400 text-center">Quality download links will appear here once added in Firebase.</p>`;
       }
 
       const seasonsBox = document.getElementById("detail-seasons-box");
       if (item.seasons && item.seasons.length) {
         seasonsBox.classList.remove("hidden");
         document.getElementById("detail-season-tabs").innerHTML = item.seasons.map((s, idx) => `
-          <button onclick="selectDetailSeason(${idx})" class="detail-season-tab px-3.5 py-1.5 rounded-lg text-xs font-extrabold ${idx === 0 ? "bg-amber-500 text-black" : "bg-white/10 text-zinc-300"}">
+          <button onclick="selectDetailSeason(${idx})" class="detail-season-tab px-4 py-2 rounded-full text-xs font-extrabold ${idx === 0 ? "bg-amber-500 text-black shadow-lg shadow-amber-500/30" : "bg-white/10 text-zinc-300"}">
             ${escapeHtml(s.name)}
           </button>
         `).join("");
@@ -1989,11 +2232,29 @@
         seasonsBox.classList.add("hidden");
       }
 
-      document.getElementById("detail-tags").innerHTML = item.tags.map(t => `
-        <button onclick="filterByTag('${escapeHtml(t)}')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-white/15 text-[11px] text-zinc-300 font-semibold">
+      // Rich SEO Tags & Indexable Paragraph
+      const extendedSeoTags = Array.from(new Set([
+        ...item.tags,
+        `Watch ${item.title} Online`,
+        `Download ${item.title} 480p`,
+        `Download ${item.title} 720p`,
+        `Download ${item.title} 1080p`,
+        `${item.title} FilmySky`,
+        `${item.title} FilmyFly`,
+        `${item.category} Movies ${item.year}`,
+        `${item.language} HD Movie Download`
+      ]));
+
+      document.getElementById("detail-tags").innerHTML = extendedSeoTags.map(t => `
+        <button onclick="filterByTag('${escapeHtml(t)}')" class="px-3 py-1.5 rounded-full bg-[#151520] hover:bg-[#e50914] border border-white/10 text-[11px] text-zinc-200 hover:text-white font-bold transition">
           #${escapeHtml(t)}
         </button>
       `).join("");
+
+      const seoPara = document.getElementById("detail-seo-paragraph");
+      if (seoPara) {
+        seoPara.textContent = `Download & Watch ${item.title} (${item.year}) Full Movie / Web Series in ${item.language} (${item.badge}) 480p, 720p, 1080p & 4K Ultra HD on FilmySky (${getLiveHost()}). Explore latest ${item.category} releases, fast cloud mirrors, IMDb ${item.imdbId || "verified"} & TMDB ${item.tmdbId || "verified"} streaming servers.`;
+      }
 
       const related = allItems
         .filter(x => x.id !== item.id && (x.category === item.category || x.language === item.language))
@@ -2026,8 +2287,8 @@
       if (!target) return;
       document.querySelectorAll(".detail-srv-btn").forEach((btn, i) => {
         btn.className = i === idx
-          ? "detail-srv-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#e50914] text-white transition"
-          : "detail-srv-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-[#171720] text-zinc-200 border border-white/10 hover:border-white/30 transition";
+          ? "detail-srv-btn px-4 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#ff0800] to-[#ff7b00] text-white shadow-lg shadow-red-600/30 transition"
+          : "detail-srv-btn px-4 py-2 rounded-full text-xs font-extrabold bg-[#171722] text-zinc-200 border border-white/15 hover:border-white/40 transition";
       });
       renderIntoContainer(document.getElementById("detail-player-wrapper"), target.url);
     }
@@ -2036,8 +2297,8 @@
       if (!activeDetailItem || !activeDetailItem.seasons[seasonIdx]) return;
       document.querySelectorAll(".detail-season-tab").forEach((btn, i) => {
         btn.className = i === seasonIdx
-          ? "detail-season-tab px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-black"
-          : "detail-season-tab px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-white/10 text-zinc-300";
+          ? "detail-season-tab px-4 py-2 rounded-full text-xs font-extrabold bg-amber-500 text-black shadow-lg shadow-amber-500/30"
+          : "detail-season-tab px-4 py-2 rounded-full text-xs font-extrabold bg-white/10 text-zinc-300";
       });
 
       const episodes = activeDetailItem.seasons[seasonIdx].episodes || [];
@@ -2052,13 +2313,13 @@
         const imdbEpUrl = activeDetailItem.imdbId ? buildPlayerUrl(activeDetailItem.imdbId, "webseries", seasonNum, epNum, "tv_query") : "";
         const primaryEpPlayUrl = directEpUrl || tmdbEpUrl || imdbEpUrl;
         return `
-          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-[#16161f] border border-white/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-[#16161f] border border-white/10">
             <span class="text-xs font-bold text-white truncate">${escapeHtml(epTitle)}</span>
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              ${primaryEpPlayUrl ? `<button onclick="playDetailEpisode('${escapeHtml(primaryEpPlayUrl)}')" class="px-3 py-1.5 rounded-lg bg-[#e50914] text-white text-[11px] font-extrabold">▶ Play</button>` : ""}
-              ${tmdbEpUrl && directEpUrl ? `<button onclick="playDetailEpisode('${escapeHtml(tmdbEpUrl)}')" class="px-2.5 py-1.5 rounded-lg bg-purple-600/30 border border-purple-500/40 text-purple-200 text-[10px] font-extrabold">TMDB</button>` : ""}
-              ${imdbEpUrl && (directEpUrl || tmdbEpUrl) ? `<button onclick="playDetailEpisode('${escapeHtml(imdbEpUrl)}')" class="px-2.5 py-1.5 rounded-lg bg-sky-600/30 border border-sky-500/40 text-sky-200 text-[10px] font-extrabold">IMDb</button>` : ""}
-              ${directEpUrl ? `<a href="${escapeHtml(directEpUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black">⬇ DOWNLOAD</a>` : ""}
+              ${primaryEpPlayUrl ? `<button onclick="playDetailEpisode('${escapeHtml(primaryEpPlayUrl)}')" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#ff0800] to-[#ff7b00] text-white text-[11px] font-extrabold">⚡ Watch</button>` : ""}
+              ${tmdbEpUrl && directEpUrl ? `<button onclick="playDetailEpisode('${escapeHtml(tmdbEpUrl)}')" class="px-2.5 py-1.5 rounded-full bg-purple-600/30 border border-purple-500/40 text-purple-200 text-[10px] font-extrabold">TMDB</button>` : ""}
+              ${imdbEpUrl && (directEpUrl || tmdbEpUrl) ? `<button onclick="playDetailEpisode('${escapeHtml(imdbEpUrl)}')" class="px-2.5 py-1.5 rounded-full bg-sky-600/30 border border-sky-500/40 text-sky-200 text-[10px] font-extrabold">IMDb</button>` : ""}
+              ${directEpUrl ? `<a href="${escapeHtml(directEpUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#00b4c6] to-[#00d463] text-white text-[11px] font-black">⚡ Download</a>` : ""}
             </div>
           </div>
         `;
@@ -2229,10 +2490,24 @@
       const liveOrigin = getLiveOrigin();
       const baseUrl = `${liveOrigin}/`;
       if (item) {
-        const pageTitle = `${item.title} (${item.year}) Watch Online & Download HD - FilmySky`;
+        const pageTitle = `${item.title} (${item.year}) Watch Online & Download 480p, 720p, 1080p HD - FilmySky`;
         const pageUrl = `${baseUrl}?movie=${encodeURIComponent(item.slug)}&id=${encodeURIComponent(item.id)}`;
+        const keywordsList = [
+          item.title,
+          `${item.title} download`,
+          `${item.title} watch online`,
+          `${item.title} ${item.year}`,
+          `${item.title} 480p 720p 1080p`,
+          item.category,
+          item.language,
+          "FilmySky",
+          "FilmyFly",
+          ...item.tags
+        ].join(", ");
+
         document.title = pageTitle;
         setMetaAttr("seo-desc", "content", item.description);
+        setMetaAttr("seo-keywords", "content", keywordsList);
         setMetaAttr("seo-canonical", "href", pageUrl);
         setMetaAttr("og-title", "content", pageTitle);
         setMetaAttr("og-desc", "content", item.description);
@@ -2251,6 +2526,7 @@
           "datePublished": item.year,
           "inLanguage": item.language,
           "genre": item.category,
+          "keywords": keywordsList,
           "description": item.description,
           "aggregateRating": {
             "@type": "AggregateRating",
@@ -2258,6 +2534,39 @@
             "bestRating": "10",
             "ratingCount": "1420"
           }
+        });
+
+        setJsonLdText("seo-schema-breadcrumb", {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "FilmySky Home", "item": baseUrl },
+            { "@type": "ListItem", "position": 2, "name": item.category, "item": `${baseUrl}?cat=${encodeURIComponent(item.category)}` },
+            { "@type": "ListItem", "position": 3, "name": item.title, "item": pageUrl }
+          ]
+        });
+
+        setJsonLdText("seo-schema-faq", {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": `How to download or watch ${item.title} (${item.year}) in HD?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `Visit ${item.title} on FilmySky, choose your preferred online theater server or click the 480p, 720p, or 1080p Click Here To Download buttons.`
+              }
+            },
+            {
+              "@type": "Question",
+              "name": `Which languages and qualities are available for ${item.title}?`,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": `${item.title} is available in ${item.language} across 480p, 720p, 1080p Full HD, and 4K formats.`
+              }
+            }
+          ]
         });
       } else {
         const suffix = currentPage > 1 ? ` - Page ${currentPage}` : "";
